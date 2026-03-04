@@ -4,23 +4,15 @@ use anyhow::Result;
 use axum::body::Body;
 use axum::extract::Query;
 use axum::response::IntoResponse;
-use chromiumoxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
-use chromiumoxide::cdp::browser_protocol::input::{
-    DispatchMouseEventParams, DispatchMouseEventType, MouseButton,
-};
-use chromiumoxide::page::ScreenshotParams;
-use chromiumoxide::{Browser, Page};
-use futures::StreamExt;
-use rand::{Rng, RngExt};
-use serde_json::Value;
 use std::time::Duration;
+use chaser_oxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
+use chaser_oxide::page::ScreenshotParams;
 use tokio::time;
-use tokio::time::sleep;
 
 async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
-    let (mut browser, page) = get_browser().await?;
+    let (mut browser, chaser) = get_browser().await?;
 
-    let page = page.goto(url).await?;
+    chaser.goto(url).await?;
 
     let viewport_cmd = SetDeviceMetricsOverrideParams::builder()
         .width(1920)
@@ -30,13 +22,13 @@ async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
         .build()
         .unwrap();
 
-    page.execute(viewport_cmd).await?;
+    chaser.raw_page().execute(viewport_cmd).await?;
 
     println!("正在加载网页...");
 
-    page.wait_for_navigation().await?;
+    chaser.raw_page().wait_for_navigation().await?;
     loop {
-        let ready_state: String = page.evaluate("document.readyState").await?.into_value()?;
+        let ready_state: String = chaser.raw_page().evaluate("document.readyState").await?.into_value()?;
 
         if ready_state == "complete" {
             break;
@@ -44,7 +36,7 @@ async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
         tokio::time::sleep(Duration::from_millis(100)).await;
     }
 
-    let is_turnstile_present: Result<bool, _> = page
+    let is_turnstile_present: Result<bool, _> = chaser.raw_page()
         .evaluate("typeof window.turnstile !== 'undefined'")
         .await?
         .into_value();
@@ -58,7 +50,9 @@ async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
     }
 
     println!("正在截图...");
-    let screenshot_data = page.screenshot(ScreenshotParams::default()).await?;
+
+    time::sleep(Duration::from_millis(20000)).await;
+    let screenshot_data = chaser.raw_page().screenshot(ScreenshotParams::default()).await?;
 
     browser.close().await?;
 
