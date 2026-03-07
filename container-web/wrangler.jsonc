@@ -17,7 +17,7 @@
 		{
 			"class_name": "MyContainer",
 			"image": "./Dockerfile",
-			"instance_type": "lite",
+			"instance_type": "standard-1",
 			"max_instances": 10
 		}
 	],
@@ -26,6 +26,10 @@
 			{
 				"class_name": "MyContainer",
 				"name": "MY_CONTAINER"
+			},
+			{
+				"class_name": "InstanceRegistry",
+				"name": "INSTANCE_REGISTRY"
 			}
 		]
 	},
@@ -35,6 +39,12 @@
 				"MyContainer"
 			],
 			"tag": "v1"
+		},
+		{
+			"new_sqlite_classes": [
+				"InstanceRegistry"
+			],
+			"tag": "v2"
 		}
 	],
 	"upload_source_maps": true

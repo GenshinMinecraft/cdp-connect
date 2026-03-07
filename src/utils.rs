@@ -3,8 +3,8 @@ use chaser_oxide::{Browser, ChaserPage, ChaserProfile};
 use futures::StreamExt;
 
 pub async fn get_browser() -> Result<(Browser, ChaserPage)> {
-    let ws_url = "ws://cf-browser-cdp.nayrhit.workers.dev/?token=gmgmgm";
-
+    // let ws_url = "ws://cf-browser-cdp.nayrhit.workers.dev/?token=gmgmgm";
+    let ws_url = "ws://container-web.nayrhit.workers.dev/ws";
     let (browser, mut handler) = Browser::connect(ws_url).await?;
 
     let _handle = tokio::spawn(async move {

@@ -50,8 +50,6 @@ async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
     }
 
     println!("正在截图...");
-
-    time::sleep(Duration::from_millis(20000)).await;
     let screenshot_data = chaser.raw_page().screenshot(ScreenshotParams::default()).await?;
 
     browser.close().await?;
