@@ -5,6 +5,7 @@ This document describes the current HTTP/WebSocket API behavior implemented in `
 ## Maintenance Rule
 
 - Any change to routes, request parameters, response fields, auth behavior, status codes, cookie names, or URL formats in `src/index.ts` must be reflected in this file in the same change set.
+- Keep `API.md` and `API_CN.md` in sync. Any API change must update both documents in the same change set.
 
 ## Base URL
 

@@ -13,10 +13,26 @@
   <component name="ChangeListManager">
     <list default="true" id="52a66631-cdc0-4586-8ae6-d27e7e47e4a8" name="更改" comment="123">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/.vscode/settings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/AGENTS.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/package.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/src/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/tsconfig.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/worker-configuration.d.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-cdp-connect/wrangler.jsonc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-web/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-web/.vscode/settings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/container-web/API.md" beforeDir="false" afterPath="$PROJECT_DIR$/container-web/API.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/container-web/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/container-web/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/container-web/src/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/container-web/src/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/container-web/worker-configuration.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/container-web/worker-configuration.d.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/container-web/wrangler.jsonc" beforeDir="false" afterPath="$PROJECT_DIR$/container-web/wrangler.jsonc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cp.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/image.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/screenshot.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/screenshot.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/utils.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils.rs" afterDir="false" />
     </list>
@@ -24,6 +40,11 @@
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_D:/GenshinMinecraft/cdp-connect" value="3AL0qY1QQKV1IjloM2ML2ZFiMBU" />
+    </persistenceIdMap>
   </component>
   <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
   <component name="FileTemplateManagerImpl">
@@ -51,36 +72,38 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.rust.reset.selective.auto.import": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "last_opened_file_path": "/root/RustroverProjects/cdp-connect",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
-    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "org.rust.first.attach.projects": "true",
-    "ts.external.directory.path": "/root/RustroverProjects/cdp-connect/container-cdp-connect/node_modules/typescript/lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/root/RustroverProjects/cdp-connect&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
+    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
+    &quot;org.rust.disableDetachedFileInspectionD:/GenshinMinecraft/cdp-connect/src/ig_followers.rs&quot;: &quot;true&quot;,
+    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/root/RustroverProjects/cdp-connect/container-cdp-connect/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RdControllerToolWindowsLayoutState" isNewUi="true">
     <layout>
       <window_info id="Bookmarks" side_tool="true" />
       <window_info id="Merge Requests" />
       <window_info id="Backup and Sync History" />
       <window_info id="Pull Requests" />
-      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.02841242" />
-      <window_info id="Commit" order="1" weight="0.17161459" />
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.16842413" />
+      <window_info id="Commit" order="1" weight="0.16842413" />
       <window_info id="Structure" order="2" side_tool="true" weight="0.25" />
       <window_info anchor="bottom" id="Database Changes" />
       <window_info anchor="bottom" id="TypeScript" />
@@ -90,7 +113,7 @@
       <window_info anchor="bottom" id="Version Control" order="0" />
       <window_info anchor="bottom" id="Problems" order="1" />
       <window_info anchor="bottom" id="Problems View" order="2" weight="0.33672482" />
-      <window_info active="true" anchor="bottom" id="Terminal" order="3" visible="true" weight="0.45780176" />
+      <window_info active="true" anchor="bottom" id="Terminal" order="3" visible="true" weight="0.2772326" />
       <window_info anchor="bottom" id="Services" order="4" />
       <window_info anchor="bottom" id="Build" order="5" weight="0.33672482" />
       <window_info anchor="bottom" id="Debug" order="6" weight="0.33672482" />
@@ -150,7 +173,8 @@
       <workItem from="1772358296878" duration="8409000" />
       <workItem from="1772427576869" duration="3017000" />
       <workItem from="1772460096340" duration="2000" />
-      <workItem from="1772513374586" duration="22179000" />
+      <workItem from="1772513374586" duration="29730000" />
+      <workItem from="1773234497629" duration="23216000" />
     </task>
     <task id="LOCAL-00001" summary="123">
       <option name="closed" value="true" />
@@ -160,7 +184,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772426191520</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="123">
+      <option name="closed" value="true" />
+      <created>1772847633919</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1772847633919</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -173,5 +205,13 @@
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
   </component>
 </project>

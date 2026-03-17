@@ -1,16 +1,16 @@
 use crate::ScreenshotQuery;
+use crate::retry::retry_async;
 use crate::utils::get_browser;
 use anyhow::Result;
 use axum::body::Body;
 use axum::extract::Query;
 use axum::response::IntoResponse;
-use std::time::Duration;
 use chaser_oxide::cdp::browser_protocol::emulation::SetDeviceMetricsOverrideParams;
 use chaser_oxide::page::ScreenshotParams;
-use tokio::time;
+use std::time::Duration;
 
 async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
-    let (mut browser, chaser) = get_browser().await?;
+    let (browser, chaser) = get_browser().await?;
 
     chaser.goto(url).await?;
 
@@ -28,7 +28,11 @@ async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
 
     chaser.raw_page().wait_for_navigation().await?;
     loop {
-        let ready_state: String = chaser.raw_page().evaluate("document.readyState").await?.into_value()?;
+        let ready_state: String = chaser
+            .raw_page()
+            .evaluate("document.readyState")
+            .await?
+            .into_value()?;
 
         if ready_state == "complete" {
             break;
@@ -36,7 +40,8 @@ async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
         tokio::time::sleep(Duration::from_millis(100)).await;
     }
 
-    let is_turnstile_present: Result<bool, _> = chaser.raw_page()
+    let is_turnstile_present: Result<bool, _> = chaser
+        .raw_page()
         .evaluate("typeof window.turnstile !== 'undefined'")
         .await?
         .into_value();
@@ -50,15 +55,19 @@ async fn capture_screenshot(url: &str) -> Result<Vec<u8>> {
     }
 
     println!("正在截图...");
-    let screenshot_data = chaser.raw_page().screenshot(ScreenshotParams::default()).await?;
+    let screenshot_data = chaser
+        .raw_page()
+        .screenshot(ScreenshotParams::default())
+        .await?;
 
-    browser.close().await?;
+    // Don't terminate the shared Chrome process. Only drop the CDP session.
+    drop(browser);
 
     Ok(screenshot_data)
 }
 
 pub async fn screenshot_handler(Query(params): Query<ScreenshotQuery>) -> impl IntoResponse {
-    match capture_screenshot(&params.url).await {
+    match retry_async("screenshot capture", |_| capture_screenshot(&params.url)).await {
         Ok(screenshot_data) => axum::response::Response::builder()
             .header("Content-Type", "image/png")
             .body(Body::from(screenshot_data))
